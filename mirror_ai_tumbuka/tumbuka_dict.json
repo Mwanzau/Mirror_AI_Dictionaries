@@ -21,8 +21,13 @@
       },
       {
         "pattern": "^waku([a-zŵ']{2,})$",
-        "replacement": "He/She is $1ing",
-        "description": "present continuous, subject He/She (waku-)"
+        "replacement": "She is $1ing",
+        "description": "present continuous, subject She (waku-)"
+      },
+      {
+        "pattern": "^waku([a-zŵ']{2,})$",
+        "replacement": "He is $1ing",
+        "description": "present continuous, subject He (waku-)"
       },
       {
         "pattern": "^tiku([a-zŵ']{2,})$",
@@ -83,8 +88,13 @@
       },
       {
         "pattern": "^waka([a-zŵ']{2,})$",
-        "replacement": "He/She $1ed",
-        "description": "remote past, subject He/She (waka-)"
+        "replacement": "He $1ed",
+        "description": "remote past, subject He (waka-)"
+      },
+      {
+        "pattern": "^waka([a-zŵ']{2,})$",
+        "replacement": "She $1ed",
+        "description": "remote past, subject She (waka-)"
       },
       {
         "pattern": "^tika([a-zŵ']{2,})$",
@@ -291,7 +301,15 @@
     "locative_prepositions": {
       "description": "Translates structural locative noun classes into spatial context expressions",
       "pattern": "\\bku\\s+(\\w+)",
-      "replacement": "to / at $1",
+      "replacement": "to $1",
+      "priority": 50,
+      "scope": "inline"
+    },
+    },
+    "locative_prepositions": {
+      "description": "Translates structural locative noun classes into spatial context expressions",
+      "pattern": "\\bku\\s+(\\w+)",
+      "replacement": "at $1",
       "priority": 50,
       "scope": "inline"
     },
@@ -554,12 +572,25 @@
     "s_live_in_he_she": {
       "description": "wakukhala ku PLACE -> he/she lives in PLACE",
       "pattern": "^wakukhala\\s+(?:ku|mu|pa)\\s+(.+?)\\s*[.!]*\\s*$",
+      "replacement": "he lives in $1",
+      "priority": 22,
+      "examples": [
+        {
+          "tumbuka": "wakukhala ku Mzuzu",
+          "english": "he lives in Mzuzu"
+        }
+      ],
+      "scope": "sentence"
+    },
+    "s_live_in_he_she": {
+      "description": "wakukhala ku PLACE -> he/she lives in PLACE",
+      "pattern": "^wakukhala\\s+(?:ku|mu|pa)\\s+(.+?)\\s*[.!]*\\s*$",
       "replacement": "he/she lives in $1",
       "priority": 22,
       "examples": [
         {
           "tumbuka": "wakukhala ku Mzuzu",
-          "english": "he/she lives in Mzuzu"
+          "english": "she lives in Mzuzu"
         }
       ],
       "scope": "sentence"
